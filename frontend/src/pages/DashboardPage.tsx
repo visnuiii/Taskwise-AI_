@@ -277,7 +277,12 @@ export function DashboardPage() {
                               )}
                               <Badge className={statusMeta.badgeClass}>{statusMeta.label}</Badge>
                             </div>
-                            <p className="truncate text-sm font-medium text-white">{task.title}</p>
+                            <Link
+                              to="/tasks"
+                              className="block truncate text-sm font-medium text-white transition-colors hover:text-red-400"
+                            >
+                              {task.title}
+                            </Link>
                             <p
                               className={`text-xs ${
                                 overdue ? 'font-medium text-red-400' : 'text-slate-400'
