@@ -1,7 +1,10 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\CriterionController;
+use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\TaskController;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
@@ -44,4 +47,8 @@ Route::prefix('auth')->group(function (): void {
 
 Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('/criteria', [CriterionController::class, 'index']);
+    Route::get('/dashboard/summary', [DashboardController::class, 'summary']);
+    Route::apiResource('courses', CourseController::class);
+    Route::patch('/tasks/{task}/status', [TaskController::class, 'updateStatus']);
+    Route::apiResource('tasks', TaskController::class);
 });
