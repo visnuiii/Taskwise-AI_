@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\AiController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\CriterionController;
@@ -51,4 +52,12 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::apiResource('courses', CourseController::class);
     Route::patch('/tasks/{task}/status', [TaskController::class, 'updateStatus']);
     Route::apiResource('tasks', TaskController::class);
+
+    Route::prefix('ai')->group(function (): void {
+        Route::get('/status', [AiController::class, 'status']);
+        Route::get('/recommendations', [AiController::class, 'index']);
+        Route::delete('/recommendations/{recommendation}', [AiController::class, 'destroy']);
+        Route::post('/tasks/{task}/breakdown', [AiController::class, 'breakdown'])->middleware('throttle:10,1');
+        Route::post('/priority-insight', [AiController::class, 'priorityInsight'])->middleware('throttle:10,1');
+    });
 });
