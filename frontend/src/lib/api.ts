@@ -1,4 +1,7 @@
 import type {
+  AiRecommendation,
+  AiRecommendationListParams,
+  AiStatus,
   AuthResponse,
   Course,
   CoursePayload,
@@ -6,8 +9,10 @@ import type {
   DashboardSummary,
   LoginPayload,
   PaginatedResponse,
+  PriorityInsightResponse,
   RegisterPayload,
   Task,
+  TaskBreakdownResponse,
   TaskListParams,
   TaskPayload,
   TaskStatus,
@@ -173,4 +178,34 @@ export const tasksApi = {
 
   remove: (id: number) =>
     apiRequest<{ message: string }>(`/tasks/${id}`, { method: 'DELETE' }),
+}
+
+export const aiApi = {
+  status: () => apiRequest<{ data: AiStatus }>('/ai/status'),
+
+  list: (params: AiRecommendationListParams = {}) => {
+    const query = new URLSearchParams()
+    if (params.type) query.set('type', params.type)
+    if (params.task_id !== undefined) query.set('task_id', String(params.task_id))
+    if (params.page !== undefined) query.set('page', String(params.page))
+    if (params.per_page !== undefined) query.set('per_page', String(params.per_page))
+
+    const qs = query.toString()
+    return apiRequest<PaginatedResponse<AiRecommendation>>(`/ai/recommendations${qs ? `?${qs}` : ''}`)
+  },
+
+  generateBreakdown: (taskId: number) =>
+    apiRequest<{ message: string; data: AiRecommendation<TaskBreakdownResponse> }>(
+      `/ai/tasks/${taskId}/breakdown`,
+      { method: 'POST' },
+    ),
+
+  generatePriorityInsight: () =>
+    apiRequest<{ message: string; data: AiRecommendation<PriorityInsightResponse> }>(
+      '/ai/priority-insight',
+      { method: 'POST' },
+    ),
+
+  remove: (id: number) =>
+    apiRequest<{ message: string }>(`/ai/recommendations/${id}`, { method: 'DELETE' }),
 }

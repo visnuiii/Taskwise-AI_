@@ -33,7 +33,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
   { to: '/tasks', label: 'Tugas & SMART', icon: CheckSquare },
   { to: '/courses', label: 'Mata Kuliah', icon: BookOpen },
-  { to: '/ai', label: 'Asisten AI', icon: Cpu, badge: 'Phase 8' },
+  { to: '/ai', label: 'Asisten AI', icon: Cpu },
 ]
 
 function getInitials(name: string): string {

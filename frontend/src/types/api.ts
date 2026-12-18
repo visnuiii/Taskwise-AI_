@@ -142,3 +142,64 @@ export interface TaskListParams {
   per_page?: number
   page?: number
 }
+
+export type AiRecommendationType = 'task_breakdown' | 'priority_insight'
+
+export interface AiStatus {
+  configured: boolean
+  model: string | null
+}
+
+export interface AiSubtask {
+  step: number
+  title: string
+  description: string
+  estimated_minutes: number
+  priority: 'high' | 'medium' | 'low'
+}
+
+export interface TaskBreakdownResponse {
+  summary: string
+  estimated_total_hours: number
+  subtasks: AiSubtask[]
+  tips: string[]
+}
+
+export interface AiPriorityItem {
+  task_id: number
+  title: string
+  reason: string
+  suggested_action: string
+}
+
+export interface PriorityInsightResponse {
+  overview: string
+  recommended_order: AiPriorityItem[]
+  weekly_focus: string[]
+  risk_alerts: string[]
+}
+
+export interface AiRecommendationTaskSummary {
+  id: number
+  title: string
+  smart_score: number | null
+  priority_label: PriorityLabel | null
+}
+
+export interface AiRecommendation<T = TaskBreakdownResponse | PriorityInsightResponse> {
+  id: number
+  task_id: number | null
+  task?: AiRecommendationTaskSummary | null
+  type: AiRecommendationType
+  prompt_summary: string | null
+  response_json: T
+  model_name: string | null
+  created_at: string
+}
+
+export interface AiRecommendationListParams {
+  type?: AiRecommendationType
+  task_id?: number
+  page?: number
+  per_page?: number
+}
